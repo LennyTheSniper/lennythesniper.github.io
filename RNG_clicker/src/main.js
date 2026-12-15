@@ -9,6 +9,7 @@ import {
     getEPMultiplier,
     getAnimationSpeedMultiplier,
     getLuckCandidateCount,
+    getLuckBonusChance,
     getLuckMultiplier,
     getPostRollDelayMs,
     getRevealDelayMs,
@@ -110,9 +111,10 @@ async function handleRoll() {
 
         // IMPORTANT: Generate the entire batch immediately.
         // No animation or waiting happens until every number exists.
-        const luckCandidates = getLuckCandidateCount(game);
         const batch = Array.from({ length: rollsToMake }, () => {
             let bestResult = null;
+            const luckCandidates = getLuckCandidateCount(game) +
+                (Math.random() < getLuckBonusChance(game) ? 1 : 0);
             for (let candidate = 0; candidate < luckCandidates; candidate++) {
                 const number = rollNumber();
                 const result = evaluateNumber(number);

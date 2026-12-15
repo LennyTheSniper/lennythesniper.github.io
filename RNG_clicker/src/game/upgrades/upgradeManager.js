@@ -72,5 +72,10 @@ export function getLuckMultiplier(game) {
 }
 
 export function getLuckCandidateCount(game) {
-    return Math.ceil(getLuckMultiplier(game));
+    return Math.floor(getLuckMultiplier(game));
+}
+
+export function getLuckBonusChance(game) {
+    const luck = getLuckMultiplier(game);
+    return luck - Math.floor(luck);
 }
