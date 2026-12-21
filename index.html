@@ -143,10 +143,9 @@
 
                     <!-- PROJECT ENTRY START -->
 
-                    <a href="https://mariage.famille-barbe.fr/galerie-mariage/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-card">
+                    <a href="#"
+                    class="project-card"
+                    id="mariage-project">
 
                         <div class="project-image">
                             <img src="assets/mariage.png" alt="Screenshot de mon programme">
@@ -167,7 +166,7 @@
                             </p>
 
                             <div class="project-link">
-                                Visitez le site <span>↗</span>
+                                Découvrir le projet <span>→</span>
                             </div>
                         </div>
 
@@ -385,6 +384,254 @@
             </a>
         </div>
     </footer>
+
+    <!-- MARIAGE PROJECT PRESENTATION -->
+    <div class="presentation-overlay" id="mariage-modal" hidden>
+
+        <div class="presentation-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="presentation-title">
+
+            <!-- HEADER -->
+            <div class="presentation-header">
+                <div>
+                    <p class="eyebrow">PRÉSENTATION DU PROJET</p>
+                    <h2 id="presentation-title">Galerie de Mariage</h2>
+                </div>
+
+                <button class="presentation-close"
+                        id="presentation-close"
+                        aria-label="Fermer la présentation">
+                    &times;
+                </button>
+            </div>
+
+            <!-- SLIDES -->
+            <div class="presentation-content">
+
+                <div class="presentation-slide">
+                    <img src="assets/mariage/slide-1.png"
+                         alt="Contexte du projet">
+
+                    <div class="presentation-text">
+                        <span class="slide-category">01 — CONTEXTE</span>
+                        <h3>Un espace pour partager ses souvenirs</h3>
+                        <p>
+                            Mes parents se remariant en Mai 2026 mais n'ayant pas de photographe, 
+                            ils ont souhaités créer un espace pour partager leurs photos avec leurs invités. 
+                            N'ayants pas d'expérience dans le domaine, je suis venu à leur rescousse pour 
+                            créer un plugin WordPress permettant de centraliser les photos et de les partager avec leurs invités.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="presentation-slide" hidden>
+                    <img src="assets/mariage/slide-2.png"
+                         alt="Interface d'upload de photos">
+
+                    <div class="presentation-text">
+                        <span class="slide-category">02 — UPLOAD DE PHOTOS</span>
+                        <h3>Uploader ses photos facilement</h3>
+                        <p>
+                            Une fois connectés, les invités peuvent séléctionner multiples photos à la fois qui leur plaisent et les envoyer. 
+                            Ils peuvent aussi séléctionner plusieurs tags à appliquer sur l'ensemble du groupe de photos.
+                            Une fois les photos envoyées, elles sont d'abbord scannées pour des raisons de sécurité grâce à un antivirus, 
+                            avant d'être transférées sur un serveur S3 pour les stocker.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="presentation-slide" hidden>
+                    <img src="assets/mariage/slide-3.png"
+                         alt="Interface de la galerie photo">
+
+                    <div class="presentation-text">
+                        <span class="slide-category">03 — GALERIE</span>
+                        <h3>Consulter la galerie de photos</h3>
+                        <p>
+                            Les tags appliqués aux photos sont d'abbord temporaires, car il faut un administrateur qui les valides pour qu'ils 
+                            soient permanents. Une fois approuvés, ils permettent de filtrer les photos dans la galerie selon plusieurs critères.
+                            Vous pouvez aussi donner un like aux photos que vous aimez pour les garder en favori, ou encore sélécitonner une photo 
+                            aléatoire pour se faire surprendre, parmi d'autres.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="presentation-slide" hidden>
+                    <img src="assets/mariage/slide-4.png"
+                         alt="Interface d'administration du plugin">
+
+                    <div class="presentation-text">
+                        <span class="slide-category">04 — ADMINISTRATION</span>
+                        <h3>Gérer le contenu de la galerie</h3>
+                        <p>
+                            Les administrateurs peuvent gérer les photos et les tags depuis une page dédiée et unique pour ce rôle dont 
+                            bien évidemment, un utilisateur lambda ne peut pas accéder. Ils peuvent approuver plusieurs tags à la fois, 
+                            supprimer des photos, le tout soit une par une, soi avec des fonctionalités avancées pour gérer les photos en masse. 
+                            Parfais pour gérer les photos d'un évènement avec autant d'invités et de photos.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <div class="presentation-navigation">
+
+                <span id="presentation-counter">1 / 4</span>
+
+                <div class="presentation-dots">
+                    <button class="presentation-dot active"
+                            data-slide="0"
+                            aria-label="Diapositive 1"></button>
+                    <button class="presentation-dot"
+                            data-slide="1"
+                            aria-label="Diapositive 2"></button>
+                    <button class="presentation-dot"
+                            data-slide="2"
+                            aria-label="Diapositive 3"></button>
+                    <button class="presentation-dot"
+                            data-slide="3"
+                            aria-label="Diapositive 4"></button>
+                </div>
+
+                <div class="presentation-controls">
+                    <button id="presentation-prev"
+                            class="presentation-button"
+                            disabled>
+                        ← Précédent
+                    </button>
+
+                    <button id="presentation-next"
+                            class="presentation-button primary">
+                        Suivant →
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PRESENTATION JAVASCRIPT -->
+    <script>
+        // Elements
+        const mariageProject = document.getElementById("mariage-project");
+        const mariageModal = document.getElementById("mariage-modal");
+        const closeButton = document.getElementById("presentation-close");
+
+        const slides = document.querySelectorAll(".presentation-slide");
+        const dots = document.querySelectorAll(".presentation-dot");
+
+        const previousButton = document.getElementById("presentation-prev");
+        const nextButton = document.getElementById("presentation-next");
+
+        const counter = document.getElementById("presentation-counter");
+
+        let currentSlide = 0;
+
+        // Open modal
+        function openPresentation(event) {
+            event.preventDefault();
+
+            currentSlide = 0;
+            updatePresentation();
+
+            mariageModal.hidden = false;
+            document.body.style.overflow = "hidden";
+
+            closeButton.focus();
+        }
+
+        // Close modal
+        function closePresentation() {
+            mariageModal.hidden = true;
+            document.body.style.overflow = "";
+
+            mariageProject.focus();
+        }
+
+        // Update current slide
+        function updatePresentation() {
+
+            slides.forEach((slide, index) => {
+                slide.hidden = index !== currentSlide;
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle("active", index === currentSlide);
+            });
+
+            counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+
+            previousButton.disabled = currentSlide === 0;
+            nextButton.disabled = currentSlide === slides.length - 1;
+
+            nextButton.textContent =
+                currentSlide === slides.length - 1
+                    ? "Terminé"
+                    : "Suivant →";
+        }
+
+        // Navigation
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updatePresentation();
+            } else {
+                closePresentation();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updatePresentation();
+            }
+        }
+
+        // Events
+        mariageProject.addEventListener("click", openPresentation);
+
+        closeButton.addEventListener("click", closePresentation);
+
+        previousButton.addEventListener("click", previousSlide);
+        nextButton.addEventListener("click", nextSlide);
+
+        dots.forEach((dot) => {
+            dot.addEventListener("click", () => {
+                currentSlide = Number(dot.dataset.slide);
+                updatePresentation();
+            });
+        });
+
+        // Close when clicking outside the modal
+        mariageModal.addEventListener("click", (event) => {
+            if (event.target === mariageModal) {
+                closePresentation();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener("keydown", (event) => {
+
+            if (mariageModal.hidden) return;
+
+            if (event.key === "Escape") {
+                closePresentation();
+            }
+
+            if (event.key === "ArrowRight") {
+                nextSlide();
+            }
+
+            if (event.key === "ArrowLeft") {
+                previousSlide();
+            }
+        });
+
+    </script>
 
 </body>
 </html>

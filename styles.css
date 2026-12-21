@@ -429,3 +429,268 @@ main {
     }
 
 }
+
+
+/* =================================
+   MARIAGE PRESENTATION MODAL
+================================= */
+
+.presentation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background: rgba(5, 7, 13, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.presentation-overlay[hidden] {
+    display: none !important;
+}
+
+.presentation-modal {
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* HEADER */
+
+.presentation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 30px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.presentation-header .eyebrow {
+    margin-bottom: 5px;
+}
+
+.presentation-header h2 {
+    font-size: 23px;
+}
+
+.presentation-close {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background: var(--surface-hover);
+    color: var(--text);
+
+    font-size: 27px;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.presentation-close:hover {
+    background: var(--accent);
+    color: #151321;
+}
+
+/* SLIDES */
+
+.presentation-content {
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.presentation-slide[hidden] {
+    display: none !important;
+}
+
+.presentation-slide img {
+    display: block;
+
+    width: 100%;
+    max-height: 390px;
+
+    object-fit: contain;
+
+    background: #0c0f17;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.presentation-text {
+    margin-top: 25px;
+}
+
+.slide-category {
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.presentation-text h3 {
+    margin-top: 10px;
+    margin-bottom: 12px;
+
+    font-size: 25px;
+    letter-spacing: -0.5px;
+}
+
+.presentation-text p {
+    max-width: 650px;
+
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* NAVIGATION */
+
+.presentation-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 20px 30px;
+
+    border-top: 1px solid var(--border);
+}
+
+#presentation-counter {
+    color: var(--text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.presentation-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.presentation-dot {
+    width: 8px;
+    height: 8px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: #555b6d;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.presentation-dot.active {
+    width: 22px;
+    border-radius: 10px;
+    background: var(--accent);
+}
+
+.presentation-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.presentation-button {
+    padding: 10px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    background: var(--surface-hover);
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.presentation-button:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.presentation-button.primary {
+    background: var(--accent);
+    color: #151321;
+    border-color: var(--accent);
+}
+
+.presentation-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .presentation-overlay {
+        padding: 10px;
+    }
+
+    .presentation-modal {
+        max-height: 95vh;
+        border-radius: 12px;
+    }
+
+    .presentation-header {
+        padding: 18px;
+    }
+
+    .presentation-header h2 {
+        font-size: 19px;
+    }
+
+    .presentation-content {
+        padding: 18px;
+    }
+
+    .presentation-slide img {
+        max-height: 250px;
+    }
+
+    .presentation-text h3 {
+        font-size: 21px;
+    }
+
+    .presentation-navigation {
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+    .presentation-dots {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .presentation-controls {
+        margin-left: auto;
+    }
+
+}
