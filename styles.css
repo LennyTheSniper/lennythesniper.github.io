@@ -386,6 +386,21 @@ main {
     color: var(--accent);
 }
 
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+}
 
 /* =================================
    RESPONSIVE DESIGN
@@ -426,6 +441,11 @@ main {
 
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 20px;
     }
 
 }
